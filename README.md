@@ -2,7 +2,7 @@
 
 ![Career Skills](assets/hero.png)
 
-Four skills that let Claude help run a job search. They watch your target employers, score each job against your CV, write tailored applications and find events where you can meet people. Built for a real job search in New Zealand, and easy to change for another country.
+Six skills that let Claude help you find work. They watch your target employers, score each job against your CV, write tailored applications, find events where you can meet people, and turn your projects into case studies and freelance proposals. Built for a real job search in New Zealand, and easy to change for another country.
 
 Designed by [Anjalee Perera](https://www.linkedin.com/in/anjaleeperera/), an aspiring marketing engineer in Auckland, New Zealand. I design the workflow, the rules and the checks. Claude writes the code.
 
@@ -16,7 +16,7 @@ Skills are text files that teach an AI agent how to do one job: the steps, the r
 
 ## How Skills Work Together
 
-Two skills find opportunities. Two help you act on them.
+Two skills find opportunities. Two help you apply.
 
 <pre align="center">
 ┌────────────────────┐          ┌────────────────────┐
@@ -38,6 +38,16 @@ Two skills find opportunities. Two help you act on them.
                │ tailored CV and    │                 
                │ cover letter       │                 
                └────────────────────┘                 
+</pre>
+
+Two more show what you can do:
+
+<pre align="center">
+┌─────────────────────────┐          ┌─────────────────────────┐
+│   case-study-creator    │          │ upwork-proposal-builder │
+│ a finished project      │          │ a freelance job ad      │
+│ becomes a designed PDF  │          │ becomes three proposals │
+└─────────────────────────┘          └─────────────────────────┘
 </pre>
 
 You always press send. No skill applies for jobs, messages people or posts comments for you.
@@ -63,6 +73,16 @@ You always press send. No skill applies for jobs, messages people or posts comme
 <td width="50%" valign="top">
 <a href="skills/events-tracker/SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/events-tracker-dark.png"><img src="assets/events-tracker-light.png" alt="Events Tracker" width="100%"></picture></a>
 <p><a href="skills/events-tracker/SKILL.md"><b>Events Tracker</b></a><br>Keeps a Google Sheet of marketing events up to date and flags the ones that need volunteers.</p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="skills/case-study-creator/SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/case-study-creator-dark.png"><img src="assets/case-study-creator-light.png" alt="Case Study Creator" width="100%"></picture></a>
+<p><a href="skills/case-study-creator/SKILL.md"><b>Case Study Creator</b></a><br>Turns a real project into a designed PDF case study. It stops if the facts haven't been checked.</p>
+</td>
+<td width="50%" valign="top">
+<a href="skills/upwork-proposal-builder/SKILL.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/upwork-proposal-builder-dark.png"><img src="assets/upwork-proposal-builder-light.png" alt="Upwork Proposal Builder" width="100%"></picture></a>
+<p><a href="skills/upwork-proposal-builder/SKILL.md"><b>Upwork Proposal Builder</b></a><br>Turns a freelance job ad into three different proposals, using only your real experience.</p>
 </td>
 </tr>
 </table>
@@ -115,6 +135,8 @@ A Claude plan that supports skills, and these details for the skill you pick:
 | `career-ops` | Your CV | Nothing |
 | `cv-builder` | Where your master CV is saved | Canva (optional) |
 | `events-tracker` | Your email, a Google Sheet in the layout the skill describes | Composio, Firecrawl, Gmail |
+| `case-study-creator` | Your project details, inside the PDF script | Nothing |
+| `upwork-proposal-builder` | Your experience, in the chat | Nothing |
 
 `career-ops` is the easiest one to start with.
 
@@ -134,6 +156,12 @@ Ask for the job in normal words:
 
 "Check my events sheet for changes"
 → Uses events-tracker
+
+"Turn this project into a case study"
+→ Uses case-study-creator
+
+"Write a proposal for this Upwork job" (paste the ad)
+→ Uses upwork-proposal-builder
 ```
 
 You can also call a skill directly, for example `/employer-tracker`.
@@ -148,15 +176,19 @@ You can also call a skill directly, for example `/employer-tracker`.
 - `career-ops` - Job scoring, application tracker, interview prep and outreach
 - `cv-builder` - Tailored CVs and cover letters
 
+### Show Your Work
+- `case-study-creator` - Designed PDF case studies
+- `upwork-proposal-builder` - Three proposal angles per job
+
 ## Design Choices
 
-- **Truth only.** The CV skills can't invent skills, numbers or job titles.
+- **Truth only.** The CV, case study and proposal skills can't invent skills, numbers, quotes or job titles.
 - **"Skip" is a useful answer.** Career Ops says so when a job isn't worth your time.
 - **No list of real people.** The people list in Employer Tracker is blank, because yours belongs in a private copy.
 
 ## What Has Been Tested
 
-Career Ops was tested on three made-up cases with 21 checks. It passed 21, and Claude without the skill passed 16.
+Career Ops was tested on three made-up cases with 21 checks. It passed 21, and Claude without the skill passed 16. The Case Study Creator script was run on sample data, and it correctly refused to build when facts were unconfirmed or sample text was left in.
 
 My own versions run with my accounts and documents. In these public copies, private details are replaced with placeholders. Nobody has set up the public copies from scratch yet, so please open an issue if a step is unclear.
 
@@ -170,7 +202,7 @@ Pull requests and issues are welcome. Please leave out personal details, passwor
 
 ## Credits
 
-`career-ops` is adapted from [career-ops](https://github.com/career-ops-hq/career-ops) by Santiago Fernández de Valderrama (MIT). I turned it into a version that needs no installation. The other three are my own.
+`career-ops` is adapted from [career-ops](https://github.com/career-ops-hq/career-ops) by Santiago Fernández de Valderrama (MIT). I turned it into a version that needs no installation. The other five are my own.
 
 ## License
 
